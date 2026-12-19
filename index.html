@@ -17,6 +17,12 @@ button{background:linear-gradient(90deg,#ff0000,#ff6a00);font-weight:bold;font-s
 .card{background:rgba(20,20,20,.9);border:1px solid #ff2e2e;max-width:360px;margin:20px auto;padding:20px;border-radius:18px;text-align:left;line-height:2.1;font-size:17px}
 b{color:#ffcc00;float:right}hr{border-color:#333}
 .rodape{color:#888;font-size:13px;margin-top:15px}
+.vip{background:linear-gradient(160deg,rgba(40,30,0,.92),rgba(15,15,15,.95));border:2px solid #ffcc00;max-width:360px;margin:20px auto;padding:20px;border-radius:18px;box-shadow:0 0 22px rgba(255,204,0,.45)}
+.vip h2{color:#ffcc00;font-size:22px;margin:0 0 6px;text-shadow:0 0 14px rgba(255,204,0,.7)}
+.vip .preco{font-size:30px;font-weight:bold;color:#fff;margin:4px 0 12px}
+.vip ul{list-style:none;padding:0;margin:0 0 14px;text-align:left;line-height:1.9;font-size:16px}
+.vip li::before{content:"✅ "}
+#pix{background:linear-gradient(90deg,#00b34a,#00e05e);box-shadow:0 0 20px rgba(0,224,94,.5);margin:0}
 </style>
 </head>
 <body>
@@ -28,6 +34,17 @@ b{color:#ffcc00;float:right}hr{border-color:#333}
 <button onclick="gerar()">😈 INVOCAR SENSI 🔥</button>
 <div class="card" id="resultado">Clica em invocar pra receber a sensi...</div>
 <button id="copiar" onclick="copiar()">📋 COPIAR SENSI</button>
+<div class="vip">
+<h2>👑 SENSI VIP DO CAPETA 👑</h2>
+<div class="preco">R$ 2,99</div>
+<ul>
+<li>Sensi por arma: MP40, M1887 e Desert</li>
+<li>DPI ideal pro seu celular</li>
+<li>HUD 2, 3 e 4 dedos</li>
+<li>Botão de atirar perfeito</li>
+</ul>
+<button id="pix" onclick="copiarPix()">💸 COPIAR CHAVE PIX</button>
+</div>
 <div class="rodape">Feito pra FF • Só capa, zero peito</div>
 <script>
 let textoSensi="";
@@ -39,6 +56,7 @@ textoSensi=`😈 SENSI DO CAPETA 🔥\n📱 ${celular.value} | 🖐️ ${dedos.v
 document.getElementById('copiar').style.display='block';
 }
 function copiar(){navigator.clipboard.writeText(textoSensi);let btn=document.getElementById('copiar');btn.innerText="✅ COPIADO!";setTimeout(()=>btn.innerText="📋 COPIAR SENSI",2000);}
+function copiarPix(){const chave="78892dee-f642-4919-8580-a522802f02ba",btn=document.getElementById('pix');const ok=()=>{btn.innerText="✅ COPIADO";clearTimeout(btn._t);btn._t=setTimeout(()=>btn.innerText="💸 COPIAR CHAVE PIX",2000);};const alt=()=>{const t=document.createElement('textarea');t.value=chave;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();ok();};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(chave).then(ok,alt)}else{alt()}}
 </script>
 </body>
 </html>
